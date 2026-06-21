@@ -1,0 +1,288 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   TEMA DE MARCA — SBC Moto Mécanica
+   Tailwind v4 define los tokens de diseño aquí, en CSS.
+   Cambia un color y se actualiza en todo el sitio.
+   Uso en clases: bg-ink, text-orange, border-red, font-display, etc.
+   ============================================================ */
+@theme {
+  /* Fondos oscuros */
+  --color-ink: #050505;
+  --color-ink-soft: #0a0a0a;
+  --color-carbon: #111111;
+  --color-carbon-light: #181818;
+
+  /* Colores de marca */
+  --color-orange: #ff5a00;
+  --color-ember: #ff7a18;
+  --color-orange-deep: #f15a24;
+  --color-red: #c8102e;
+  --color-red-deep: #8e0b20;
+
+  /* Texto */
+  --color-cloud: #ffffff;
+  --color-ash: #b6b6b6;
+  --color-ash-dim: #7c7c7c;
+
+  /* Tipografías */
+  --font-display: 'Bebas Neue', 'Oswald', 'Impact', sans-serif;
+  --font-heading: 'Oswald', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Sombras de marca (profundidad + brillo ember) */
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 18px 40px -22px rgba(0, 0, 0, 0.9);
+  --shadow-lift: 0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+    0 30px 60px -28px rgba(0, 0, 0, 0.95), 0 0 40px -18px rgba(255, 90, 0, 0.35);
+  --shadow-ember: 0 10px 30px -10px rgba(255, 90, 0, 0.5);
+
+  /* Animaciones */
+  --animate-reveal: reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Barrido de luz sobre los CTA al pasar el cursor */
+@keyframes shine {
+  to {
+    transform: translateX(180%) skewX(-12deg);
+  }
+}
+
+/* Marquesina continua de la franja de confianza */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Latido suave del halo ember (badges en vivo) */
+@keyframes ember-pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.35);
+  }
+}
+
+/* ============================================================
+   ESTILOS BASE
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Compensa el header fijo al saltar a las anclas */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-cloud);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Títulos display: un poco más de aire entre letras para el aire racing */
+  h1,
+  h2 {
+    letter-spacing: 0.01em;
+  }
+
+  /* Foco visible y accesible en toda la navegación por teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-orange);
+    color: #000;
+  }
+}
+
+/* ============================================================
+   UTILIDADES PERSONALIZADAS
+   ============================================================ */
+@layer utilities {
+  /* Estado inicial para el efecto de aparición al hacer scroll */
+  .reveal-init {
+    opacity: 0;
+  }
+  .reveal-in {
+    animation: var(--animate-reveal);
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 2.4s infinite;
+  }
+
+  .ember-dot {
+    animation: ember-pulse 2s ease-in-out infinite;
+  }
+
+  /* Pista de la marquesina de confianza (se pausa con hover/foco) */
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+
+  /* Texto con degradado ember (naranja → rojo) */
+  .text-ember {
+    background-image: linear-gradient(100deg, var(--color-ember), var(--color-red));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Textura/patrón sutil de carbono para fondos */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 90, 0, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 90, 0, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* Tejido fino tipo fibra de carbono (más premium que la rejilla) */
+  .bg-carbon-weave {
+    background-color: var(--color-carbon);
+    background-image:
+      linear-gradient(27deg, rgba(255, 255, 255, 0.025) 0.5px, transparent 0.5px),
+      linear-gradient(-27deg, rgba(0, 0, 0, 0.5) 0.5px, transparent 0.5px);
+    background-size: 6px 6px;
+  }
+
+  /* Línea diagonal decorativa de marca */
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  }
+
+  /* Esquina recortada estilo racing para íconos / tarjetas */
+  .clip-corner {
+    clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%);
+  }
+
+  /* Franja de velocidad: doble línea diagonal naranja/roja */
+  .speed-stripes {
+    background-image: repeating-linear-gradient(
+      -58deg,
+      var(--color-orange) 0 3px,
+      transparent 3px 8px,
+      var(--color-red) 8px 11px,
+      transparent 11px 18px
+    );
+  }
+}
+
+/* ============================================================
+   COMPONENTES REUTILIZABLES
+   ============================================================ */
+@layer components {
+  /* Borde con degradado ember + profundidad (tarjetas premium) */
+  .card-premium {
+    position: relative;
+    border-radius: 1rem;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 38%),
+      var(--color-carbon);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .card-premium:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 90, 0, 0.55);
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Barra de acento superior que se enciende al hover */
+  .accent-top::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    border-radius: 1rem 1rem 0 0;
+    background: linear-gradient(90deg, var(--color-orange), var(--color-red));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .accent-top:hover::before {
+    transform: scaleX(1);
+  }
+
+  /* Barrido de luz al pasar el cursor sobre un CTA */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(
+      110deg,
+      transparent,
+      rgba(255, 255, 255, 0.45),
+      transparent
+    );
+    transform: translateX(-120%) skewX(-12deg);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .btn-shine:hover::after {
+    animation: shine 0.85s ease;
+  }
+}
+
+/* Respeta a quienes prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-init {
+    opacity: 1 !important;
+  }
+  .reveal-in,
+  .pulse-ring,
+  .ember-dot,
+  .marquee-track,
+  .btn-shine::after {
+    animation: none !important;
+  }
+}

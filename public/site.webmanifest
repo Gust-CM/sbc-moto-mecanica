@@ -1,0 +1,15 @@
+{
+  "name": "SBC Moto Mecánica",
+  "short_name": "SBC Moto",
+  "description": "Taller de mantenimiento y reparación de motocicletas en Cartago, La Trinidad, Costa Rica.",
+  "lang": "es-CR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

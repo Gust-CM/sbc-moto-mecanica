@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($p = Get-Location; Write-Output \"Path: $p\"; $items = Get-ChildItem -Force -Recurse -ErrorAction SilentlyContinue; Write-Output \"Item count: $\\($items.Count\\)\"; node -v; npm -v)",
+      "PowerShell(npm install 2>&1)",
+      "PowerShell(npm run build 2>&1)",
+      "PowerShell(npm audit 2>&1)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "PowerShell($magick = \\(Get-Command magick -ErrorAction SilentlyContinue\\); if \\($magick\\) { \"magick: $\\($magick.Source\\)\" } else { \"magick: NO\" }; $node = \\(Get-Command node -ErrorAction SilentlyContinue\\); if \\($node\\) { \"node: $\\($node.Source\\) $\\(node -v\\)\" } else { \"node: NO\" }; $sharp = Test-Path \".\\\\node_modules\\\\sharp\"; \"sharp installed: $sharp\")",
+      "PowerShell(npm install --no-save sharp 2>&1)",
+      "PowerShell(node scripts/gen-favicons.mjs)",
+      "PowerShell(npm uninstall sharp 2>&1)",
+      "PowerShell(\"--- public/ ahora ---\")",
+      "PowerShell($ProgressPreference='SilentlyContinue'; try { $r = Invoke-WebRequest -Uri 'https://maps.app.goo.gl/yMSx15JY3hFJqei16' -MaximumRedirection 0 -ErrorAction Stop } catch { $r = $_.Exception.Response }; if \\($r.Headers.Location\\) { $r.Headers.Location } elseif \\($r.Headers['Location']\\) { $r.Headers['Location'] } else { \"no location header; status: $\\($r.StatusCode\\)\" })",
+      "PowerShell($ProgressPreference='SilentlyContinue'; $resp = $null; try { Invoke-WebRequest -Uri 'https://maps.app.goo.gl/yMSx15JY3hFJqei16' -MaximumRedirection 5 -ErrorAction Stop | Out-Null } catch {}; $h = [System.Net.Http.HttpClient]::new\\(\\); $msg = $h.GetAsync\\('https://maps.app.goo.gl/yMSx15JY3hFJqei16'\\).Result; $msg.RequestMessage.RequestUri.AbsoluteUri)",
+      "Bash(curl -sL -o /dev/null -w '%{url_effective}\\\\n' 'https://maps.app.goo.gl/yMSx15JY3hFJqei16')",
+      "PowerShell(npm run lint 2>&1)"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Cambia el dominio por el real cuando publiques el sitio
+Sitemap: https://sbcmotomecanica.com/sitemap.xml
